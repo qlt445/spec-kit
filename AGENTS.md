@@ -44,6 +44,7 @@ Specify supports multiple AI agents by generating agent-specific command files a
 | **Roo Code** | `.roo/rules/` | Markdown | N/A (IDE-based) | Roo Code IDE |
 | **CodeBuddy CLI** | `.codebuddy/commands/` | Markdown | `codebuddy` | CodeBuddy CLI |
 | **Amazon Q Developer CLI** | `.amazonq/prompts/` | Markdown | `q` | Amazon Q Developer CLI |
+| **TRAE** | `.trae/workflows/` | Markdown | N/A (IDE-based) | TRAE IDE workflows |
 
 ### Step-by-Step Integration Guide
 
@@ -104,7 +105,7 @@ Modify `.github/workflows/scripts/create-release-packages.sh`:
 
 ##### Add to ALL_AGENTS array:
 ```bash
-ALL_AGENTS=(claude gemini copilot cursor-agent qwen opencode windsurf q)
+ALL_AGENTS=(claude gemini copilot cursor-agent qwen opencode windsurf q trae)
 ```
 
 ##### Add case statement for directory structure:
@@ -114,6 +115,9 @@ case $agent in
   windsurf)
     mkdir -p "$base_dir/.windsurf/workflows"
     generate_commands windsurf md "\$ARGUMENTS" "$base_dir/.windsurf/workflows" "$script" ;;
+  trae)
+    mkdir -p "$base_dir/.trae/workflows"
+    generate_commands trae md "$ARGUMENTS" "$base_dir/.trae/workflows" "$script" ;;
 esac
 ```
 
